@@ -1,0 +1,68 @@
+<program> ::= <global_declaration>* | <function_definition>*
+
+<function_definition> ::= 'function' <type_specifier> <identifier> '(' <parameter_list>? ')' <compound_statement>
+<global_declaration> ::= <declaration_statement>
+
+<parameter_list> ::= <parameter> (',' <parameter>)*
+<parameter> ::= <type_specifier> <declarator>
+
+<compound_statement> ::= '{' <statement>* '}'
+
+<statement> ::= <declaration_statement>
+              | <expression_statement>
+              | <if_statement>
+              | <return_statement>
+
+<declaration_statement> ::= <type_specifier> <declarator> ('=' <expression>)? ';'
+                         | <type_specifier> <declarator> '=' <array_literal> ';'
+<declarator> ::= <identifier> | <identifier> '[' ']' 
+
+<array_literal> ::= '[' (<expression> (',' <expression>)* )? ']'
+
+<if_statement> ::= 'if' '(' <expression> ')' <compound_statement> <elseif_chain>? <else_block>?
+<elseif_chain> ::= ('else' 'if' '(' <expression> ')' <compound_statement>)+
+<else_block> ::= 'else' <compound_statement>
+
+<return_statement> ::= 'return' <expression>? ';'
+
+<expression_statement> ::= <expression> ';'
+
+<expression> ::= <assignment_expression>
+<assignment_expression> ::= <compound_assignment> | <simple_assignment> | <logical_or_expression>
+<simple_assignment> ::= <identifier> '=' <expression>
+<compound_assignment> ::= <identifier> ('+=' | '-=' | '*=' | '/=' | '%=' | '&=' | '|=' | '^=') <expression>
+
+<logical_or_expression> ::= <logical_and_expression> ('||' <logical_and_expression>)*
+<logical_and_expression> ::= <equality_expression> ('&&' <equality_expression>)*
+<equality_expression> ::= <relational_expression> (('==' | '!=') <relational_expression>)*
+<relational_expression> ::= <additive_expression> (('<' | '>' | '<=' | '>=') <additive_expression>)*
+<additive_expression> ::= <multiplicative_expression> (('+' | '-') <multiplicative_expression>)*
+<multiplicative_expression> ::= <unary_expression> (('*' | '/' | '%') <unary_expression>)*
+<unary_expression> ::= ('+' | '-' | '!')? <primary_expression>
+<primary_expression> ::= <func_call>
+                        | <identifier>
+                        | <literal>
+                        | '(' <expression> ')'
+
+<func_call> ::= <identifier>'(' <func_call_list> ')';
+<func_call_list> ::= <expression> (, <expression>)*
+<literal> ::= <integer_literal> | <decimal_literal> | <string_literal> | <character_literal> | <boolean_literal>
+
+<integer_literal> ::= <decimal_integer> | <hex_integer> | <binary_integer> | <octal_integer>
+<decimal_integer> ::= [0-9]+
+<hex_integer> ::= '0x' [0-9a-fA-F]+
+<binary_integer> ::= '0b' [01]+
+<octal_integer> ::= '0o' [0-7]+
+<decimal_literal> ::= [0-9]+ '.' [0-9]+
+<string_literal> ::= '"' .*? '"'   /* anything between quotes, escaped characters allowed */
+<character_literal> ::= '\'' . '\''  /* single character, escaped allowed */
+<boolean_literal> ::= 'True' | 'False'
+
+<type_specifier> ::= 'String' 
+                   | 'character'
+                   | 'uint8' | 'uint16' | 'uint24' | 'uint32'
+                   | 'int8' | 'int16' | 'int24' | 'int32'
+                   | 'long' | 'ulong'
+                   | 'boolean'
+
+<identifier> ::= /* valid identifier: letters, digits, underscores, not starting with a digit */

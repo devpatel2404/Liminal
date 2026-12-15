@@ -1,0 +1,2 @@
+/usr/bin/ar qc libinclude.a CMakeFiles/include.dir/limits.c.o CMakeFiles/include.dir/ast.c.o CMakeFiles/include.dir/token.c.o fp_sys/CMakeFiles/float.dir/fp64.c.o
+/usr/bin/ranlib libinclude.a

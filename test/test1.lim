@@ -1,0 +1,115 @@
+type test {
+  uint64 res;
+  fp64 *error_codes, **my_last_dance;
+};
+
+enum hello {
+  World,
+  My_Name,
+  IS,
+  DEV
+};
+
+int64 this_is_global = 12504834;
+
+function hello main() {
+  uint16 hex = 0x32;
+  uint16 binary = 0b111000;
+  test octal;
+  uint8 decimal = 123, terry = 456;
+  uint16 add = 1234 + 12;
+  uint8 arr_size = 10;
+  uint16 sub = 124385 - 12954;
+  int8 _min32 = 0;
+  int32 _max32 = 2147483647;
+  int64 _min64 = 2147483648;
+  int64 _max64 = 9223372036854775807;
+  uint64 _minu64 = 9223372036854775808;
+  uint64 _maxu64 = 18446744073709551615;
+  uint64 lit_check = 4611686018427387904 + 4611686018427387904;
+  uint16 mult = decimal * hex;
+  uint16 div = binary / _max64;
+  uint16 and = 193 & 12;
+  uint16 xor = 145 ^ 67;
+  uint16 or = 173 | 124;
+  uint16 v = _max32 - 10;
+  mult += 1705;
+  div /= 100;
+  and &= 157;
+  xor ^= 146;
+  or |= 14;
+  add = 10;
+  string temp = "Did this string copy correcly\" hello world!\n";
+  uint16 array[12] = [12, 123, 2345, 255, 3456, 2435, 23545, 23456, 1234, 1234, 578, 146];
+  uint64 arr[arr_size - 123];
+
+  while (hex = checker(hex, temp, 'c'));
+  return hello.World;
+}
+
+function int16 checker(uint8 to_check, string useless, character extra) {
+  boolean t = true;
+  boolean f = false;
+  boolean a = t & f;
+  boolean o = t | f;
+  boolean x = o ^ f;
+
+  for (int32 i = 0, c = 12; i < 12; i++, c += 2) {
+    if (t == true) {
+      t = false;
+    } else if ((a == true) || (o == true)) {
+      f = t & f;
+    } else if ((t == true) && (x == true)) {
+      o = a | x;
+    } else {
+      x ^= t;
+    }
+  }
+
+  return 0;
+}
+
+function void nested_loops(uint64 outermost, uint32 middle, uint8 innermost) {
+  for (uint64 i = 0; i < outermost; i++) {
+    for (uint32 j = middle; j > 0; j--) {
+      if (j - i == innermost) {
+        break;
+      } else if (j - innermost == i) {
+         j *= 10;
+        while (j > i) {
+          if (j % i == 0) {
+            break;
+          } else if (i & outermost == j) {
+            continue;
+          }
+
+          j--;
+        }
+
+        continue;
+      }
+    }
+
+    if (i < innermost) {
+      break;
+    }
+
+    if (i + 12 == innermost) {
+      continue;
+    }
+
+    uint32 c = (middle + innermost) / 10;
+
+    while (c > 0) {
+      if (c % 5 == 0) {
+        continue;
+      }
+
+      if (c % 7 == 0) {
+        break;
+      }
+
+      c --;
+    }
+  }
+}

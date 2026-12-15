@@ -1,0 +1,53 @@
+bytes
+int -- 8 16 24 32
+uint -- 8 16 24 32
+long -- 64
+ulong -- 64
+string -- 
+char -- byte
+uchar -- byte
+any -- can be anything give a base bit value
+decimal -- 32
+ldecimal -- 64
+ptr (works with all the other types)
+dptr (works with all the other types)
+
+function returnvalue name (parameters) {
+  implementation
+}
+
+
+Token
+  >>
+  <<
+  |
+  ^
+  &
+  %
+  +
+  *
+  /
+  -
+  >
+  <
+  !
+
+  =
+  ;
+  while
+  for
+  if
+  else
+  func
+
+  (
+  )
+  {
+  }
+  ''
+  ""
+  [
+  ]
+  ?
+  ,
+  .

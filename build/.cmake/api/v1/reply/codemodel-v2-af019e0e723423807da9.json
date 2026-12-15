@@ -1,0 +1,464 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						13,
+						14
+					],
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						11,
+						13,
+						14,
+						17,
+						19
+					]
+				},
+				{
+					"build" : "src/analysis",
+					"childIndexes" : 
+					[
+						2,
+						3,
+						4,
+						5
+					],
+					"jsonFile" : "directory-src.analysis-Debug-c48647437577524cf1eb.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/analysis",
+					"targetIndexes" : 
+					[
+						1
+					]
+				},
+				{
+					"build" : "src/analysis/caster",
+					"jsonFile" : "directory-src.analysis.caster-Debug-3b0380dd2f082f8ec7ac.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/analysis/caster",
+					"targetIndexes" : 
+					[
+						2
+					]
+				},
+				{
+					"build" : "src/analysis/checker",
+					"jsonFile" : "directory-src.analysis.checker-Debug-194407fe0f4a092fc8ca.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/analysis/checker",
+					"targetIndexes" : 
+					[
+						4
+					]
+				},
+				{
+					"build" : "src/analysis/inferencer",
+					"jsonFile" : "directory-src.analysis.inferencer-Debug-42a94b4477abe765e61c.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/analysis/inferencer",
+					"targetIndexes" : 
+					[
+						10
+					]
+				},
+				{
+					"build" : "src/analysis/resolver",
+					"jsonFile" : "directory-src.analysis.resolver-Debug-5adffe84f0f9dd2ad547.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/analysis/resolver",
+					"targetIndexes" : 
+					[
+						16
+					]
+				},
+				{
+					"build" : "src/general",
+					"jsonFile" : "directory-src.general-Debug-95fe009bc91da9e6d413.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/general",
+					"targetIndexes" : 
+					[
+						7
+					]
+				},
+				{
+					"build" : "src/lexer",
+					"jsonFile" : "directory-src.lexer-Debug-733d2826ff4f3107d902.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/lexer",
+					"targetIndexes" : 
+					[
+						12
+					]
+				},
+				{
+					"build" : "src/parser",
+					"jsonFile" : "directory-src.parser-Debug-835a6c999973ddba8433.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/parser",
+					"targetIndexes" : 
+					[
+						15
+					]
+				},
+				{
+					"build" : "src/diagnostics",
+					"jsonFile" : "directory-src.diagnostics-Debug-e0573df28dacbddca218.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/diagnostics",
+					"targetIndexes" : 
+					[
+						5
+					]
+				},
+				{
+					"build" : "src/generator",
+					"jsonFile" : "directory-src.generator-Debug-da86c12f3a7fa473730f.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/generator",
+					"targetIndexes" : 
+					[
+						8
+					]
+				},
+				{
+					"build" : "src/include",
+					"childIndexes" : 
+					[
+						12
+					],
+					"jsonFile" : "directory-src.include-Debug-e6353163ab0b68ba03de.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/include",
+					"targetIndexes" : 
+					[
+						9
+					]
+				},
+				{
+					"build" : "src/include/fp_sys",
+					"jsonFile" : "directory-src.include.fp_sys-Debug-79d8122ba0a1a42c803a.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 11,
+					"projectIndex" : 0,
+					"source" : "src/include/fp_sys",
+					"targetIndexes" : 
+					[
+						6
+					]
+				},
+				{
+					"build" : "src/cfg",
+					"jsonFile" : "directory-src.cfg-Debug-b1a35c7679caa0f026e4.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/cfg",
+					"targetIndexes" : 
+					[
+						3
+					]
+				},
+				{
+					"build" : "src/tester",
+					"jsonFile" : "directory-src.tester-Debug-282b068a6296285da67d.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.30"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/tester",
+					"targetIndexes" : 
+					[
+						18
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14
+					],
+					"name" : "lim",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "acc_gen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-acc_gen-Debug-46e8498892fb7c5970f6.json",
+					"name" : "acc_gen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "analysis::@c491fc8e7f435b94b047",
+					"jsonFile" : "target-analysis-Debug-85252ba4967bbd6fc385.json",
+					"name" : "analysis",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "caster::@ec9a7c9dd5e821ce1147",
+					"jsonFile" : "target-caster-Debug-5fa637faccf1a73dc743.json",
+					"name" : "caster",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "cfg::@966c34c89527338623a0",
+					"jsonFile" : "target-cfg-Debug-06b873e4c2342944fcdd.json",
+					"name" : "cfg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "checker::@ed277304267325ea8731",
+					"jsonFile" : "target-checker-Debug-31ac0efacf0f14eb0dfc.json",
+					"name" : "checker",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "diagnostics::@075f27b2a1cc8ad4c463",
+					"jsonFile" : "target-diagnostics-Debug-a7e29c9f5148cf1aabde.json",
+					"name" : "diagnostics",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "float::@4453a0f040246e3751b0",
+					"jsonFile" : "target-float-Debug-d4085fb6eb99dd8226b6.json",
+					"name" : "float",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 6,
+					"id" : "gen::@444b33c3d42dd79cad5a",
+					"jsonFile" : "target-gen-Debug-c94737225bbd35b3e974.json",
+					"name" : "gen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "generator::@182071371f9c01df3ee5",
+					"jsonFile" : "target-generator-Debug-f9352f8f416c02581d38.json",
+					"name" : "generator",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "include::@ab0213e5728b30e3abb0",
+					"jsonFile" : "target-include-Debug-22b16b1b137cff99d878.json",
+					"name" : "include",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "inferencer::@3618cd14063bf35e04da",
+					"jsonFile" : "target-inferencer-Debug-f3e15056366168f18ad4.json",
+					"name" : "inferencer",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "intrinsics_gen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-intrinsics_gen-Debug-05a8a957ab3cd80d38e6.json",
+					"name" : "intrinsics_gen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "lexer::@fb2aa3322c6159d16365",
+					"jsonFile" : "target-lexer-Debug-220f72ff20df04e7579f.json",
+					"name" : "lexer",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "lim::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-lim-Debug-4fdd9503e647ce6839a3.json",
+					"name" : "lim",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omp_gen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omp_gen-Debug-b188942766d0dbfb86da.json",
+					"name" : "omp_gen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 8,
+					"id" : "parser::@980325688ee7b2ed96bc",
+					"jsonFile" : "target-parser-Debug-162b89ace61ecba13538.json",
+					"name" : "parser",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "resolver::@cbb9df11af4f070c5c0f",
+					"jsonFile" : "target-resolver-Debug-6bc252eef15ce79134f5.json",
+					"name" : "resolver",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "target_parser_gen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-target_parser_gen-Debug-cf1629bfc1bd482b2c62.json",
+					"name" : "target_parser_gen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "tester::@40ea16b99e83cdb81aa5",
+					"jsonFile" : "target-tester-Debug-c2aa1d128181f9f92fcd.json",
+					"name" : "tester",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "vt_gen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-vt_gen-Debug-ad44a9081b78859b0584.json",
+					"name" : "vt_gen",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/Users/devpatel/Documents/CS/Projects/MajorProjects/Liminal/build",
+		"source" : "/Users/devpatel/Documents/CS/Projects/MajorProjects/Liminal"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}

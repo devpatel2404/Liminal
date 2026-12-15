@@ -1,0 +1,65 @@
+void t = 1234;
+string failure_1 = 1234;
+
+function void main() {
+  boolean failure_2 = "hello";
+  character t = 'ab';
+  helper_1(t); // not
+  helper_2(10, failure_2); // not
+
+  return;
+}
+
+function void helper_1() {
+    return;
+}
+
+function void helper_2(string c, boolean t) {
+    return;
+}
+
+function int8 helper_3(character c, boolean t) {
+    return;
+}
+
+// this is when access are a thing
+function bool realistic(string buf, string word, uint32 buf_len, uint8 word_len) {
+  if (buf == null || word == null) {
+    return false;
+  }
+
+  size_t match = 0;
+  for (uint32 i = 0; i < buf_len - 1; i++) {
+    for (uint32 j = i + 1; j < buf_len; j++) {
+      if (buf[i] == buf[j]) {
+        break;
+      } else if (buf[i] + 0x32 == buf[j]) {
+        j += 10;
+        continue;
+      }
+    }
+
+    if (i == 1000) {
+      break;
+    }
+  }
+
+  return false;
+}
+
+function string hello_resolver(uint32 val) {
+  switch (val) {
+    case 0:
+      return "world";
+    case 1:
+      return "my_name";
+    case 2:
+      return "is";
+    case 3
+      break;
+    default:
+      return "not defined";
+  }
+
+  return "dev";
+}

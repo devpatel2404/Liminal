@@ -1,0 +1,2 @@
+/usr/bin/ar qc libgen.a CMakeFiles/gen.dir/checkallocation.c.o CMakeFiles/gen.dir/hashmap.c.o CMakeFiles/gen.dir/stack.c.o CMakeFiles/gen.dir/list.c.o CMakeFiles/gen.dir/character_list.c.o CMakeFiles/gen.dir/line_list.c.o CMakeFiles/gen.dir/arena_alloc.c.o
+/usr/bin/ranlib libgen.a
