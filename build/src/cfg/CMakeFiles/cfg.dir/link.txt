@@ -1,2 +1,0 @@
-/usr/bin/ar qc libcfg.a CMakeFiles/cfg.dir/cfg_utils.c.o CMakeFiles/cfg.dir/cfg_builder.c.o CMakeFiles/cfg.dir/cfg_analysis.c.o
-/usr/bin/ranlib libcfg.a

@@ -1,2 +1,0 @@
-/usr/bin/ar qc libdiagnostics.a CMakeFiles/diagnostics.dir/print_output.c.o CMakeFiles/diagnostics.dir/diagnostic.c.o CMakeFiles/diagnostics.dir/diagnostic_helper.c.o
-/usr/bin/ranlib libdiagnostics.a

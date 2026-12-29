@@ -1,2 +1,0 @@
-/usr/bin/ar qc libtester.a CMakeFiles/tester.dir/test_floats.c.o
-/usr/bin/ranlib libtester.a

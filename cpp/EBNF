@@ -1,0 +1,307 @@
+EBNF for high level grammar ie functions, types, etc. is not concerned about how terminals are formed ie. digits -> numbers, letters -> identifiers, characters -> strings
+
+(*PROGRAM STRUCTURE*)
+program :=
+    { top_level_declaration } ;
+
+top_level_declaration :=
+      typecreation
+    | enumcreation
+    | declaration
+    | functioncreation ;
+
+
+(*TYPES*)
+
+typecreation :=
+    'type' identifier '{' { declaration } '}' ;
+
+enumcreation :=
+    'enum' identifier '{'
+        identifier { ',' identifier } [ ',' ]
+    '}' ;
+
+typespecifier :=
+      'int8' | 'int16' | 'int24' | 'int32'
+    | 'int48' | 'int64'
+    | 'uint8' | 'uint16' | 'uint24' | 'uint32'
+    | 'uint48' | 'uint64'
+    | 'fp16' | 'fp32' | 'fp64'
+    | 'boolean'
+    | 'string'
+    | 'character'
+    | 'void'
+    | identifier ;
+
+qualifier :=
+      'static'
+    | 'private'
+    | 'threadlocal'
+    | 'constant'
+    | 'async'
+    | 'volatile' ;
+
+
+(*DECLARATIONS*)
+declaration :=
+    declarationcore ';' ;
+
+declarationcore :=
+    { qualifier } typespecifier declarator
+    { ',' declarator } ;
+
+declarator :=
+    { '*' } identifier
+    { '[' [ expr ] ']' }
+    [ '=' initializer ] ;
+
+initializer :=
+      expr
+    | instance
+    | arrayliteral ;
+
+(*FUNCTIONS*)
+functioncreation :=
+    'function' { qualifier } typespecifier { '*' }
+    identifier '(' [ parameterlist ] ')'
+    compoundstatements ;
+
+parameterlist :=
+    functionparameter { ',' functionparameter } ;
+
+functionparameter :=
+    { qualifier } typespecifier { '*' } identifier
+    { '[' [ expr ] ']' } ;
+
+
+(*STATEMENTS*)
+compoundstatements :=
+    '{' { statement } '}' ;
+
+statement :=
+      exprstatement
+    | declaration
+    | forloop
+    | whileloop
+    | ifstatement
+    | switchstatement
+    | continuestatement
+    | breakstatement
+    | returnstatement
+    | compoundstatements
+    | empty_statement ;
+
+empty_statement :=
+    ';' ;
+
+exprstatement :=
+    exprlist ';' ;
+
+exprlist :=
+    expr { ',' expr } ;
+
+
+(*CONTROL FLOW*)
+forloop :=
+    'for' '('
+        [ forinitializer ] ';'
+        [ expr ] ';'
+        [ exprlist ]
+    ')'
+    statement ;
+
+forinitializer :=
+      declarationcore
+    | exprlist ;
+
+whileloop :=
+    'while' '(' expr ')' statement ;
+
+ifstatement :=
+    'if' '(' expr ')' statement
+    [ elsestatement ] ;
+
+elsestatement :=
+    'else' ( ifstatement | statement ) ;
+
+switchstatement :=
+    'switch' '(' expr ')' '{'
+        { case }
+    '}' ;
+
+case :=
+      'case' expr ':' { statement }
+    | 'default' ':' { statement } ;
+
+breakstatement :=
+    'break' ';' ;
+
+continuestatement :=
+    'continue' ';' ;
+
+returnstatement :=
+    'return' [ expr ] ';' ;
+
+
+(*EXPRESSIONS*)
+expr :=
+    assignment ;
+
+assignment :=
+    conditional
+    [ assignmentoperator assignment ] ;
+
+assignmentoperator :=
+      '='
+    | '+=' | '-='
+    | '*=' | '/=' | '%='
+    | '&=' | '|=' | '^='
+    | '<<=' | '>>=' ;
+
+conditional :=
+    logicalor
+    [ '?' expr ':' conditional ] ;
+
+logicalor :=
+    logicaland { '||' logicaland } ;
+
+logicaland :=
+    bitwiseor { '&&' bitwiseor } ;
+
+bitwiseor :=
+    bitwisexor { '|' bitwisexor } ;
+
+bitwisexor :=
+    bitwiseand { '^' bitwiseand } ;
+
+bitwiseand :=
+    equality { '&' equality } ;
+
+equality :=
+    relational { ( '==' | '!=' ) relational } ;
+
+relational :=
+    shift {
+        ( '<' | '>' | '<=' | '>=' ) shift
+    } ;
+
+shift :=
+    additive { ( '<<' | '>>' ) additive } ;
+
+additive :=
+    multiplicative { ( '+' | '-' ) multiplicative } ;
+
+multiplicative :=
+    unary {
+        ( '*' | '/' | '%' ) unary
+    } ;
+
+unary :=
+      ( '++' | '--' | '-' | '+' | '!' | '~'
+      | '*' | '&' ) unary
+    | postfix ;
+
+postfix :=
+    primary {
+          '(' [ argumentlist ] ')'
+        | '[' expr ']'
+        | '.' identifier
+        | '->' identifier
+        | '++'
+        | '--'
+    } ;
+
+
+(*PRIMARY EXPRESSIONS*)
+primary :=
+      identifier
+    | number
+    | string
+    | character
+    | '(' expr ')'
+    | arrayliteral
+    | instance ;
+
+argumentlist :=
+    expr { ',' expr } ;
+
+arrayliteral :=
+    '[' [ exprlist ] ']' ;
+
+instance :=
+    '{' [ instancefields ] '}' ;
+
+instancefields :=
+    instancefield { ',' instancefield } [ ',' ] ;
+
+instancefield :=
+      '.' identifier '=' expr
+    | expr ;
+
+
+(* TERMINALS*)
+identifier
+number
+string
+character
+
+
+(*First Sets*)
+(*
+  program = TOKEN_TYPE, TOKEN_ENUM, TOKEN_FUNCTION, TOKEN_TYPE_*, TOKEN_STATIC, TOKEN_CONSTANT, TOKEN_VOLATILE, TOKEN_THREAD_LOCAL, TOKEN_ASYNC, TOKEN_PRIVATE, TOKEN_IDENT if user type
+  type_creation = TOKEN_TYPE
+  enum_creation = TOKEN_ENUM
+  function_creation = TOKEN_FUNCTION
+  global_declaration =  TOKEN_TYPE_*, TOKEN_STATIC, TOKEN_CONSTANT, TOKEN_VOLATILE, TOKEN_THREAD_LOCAL, TOKEN_ASYNC, TOKEN_PRIVATE, TOKEN_IDENT if user type
+  declaration = TOKEN_TYPE_*, TOKEN_STATIC, TOKEN_CONSTANT, TOKEN_VOLATILE, TOKEN_THREAD_LOCAL, TOKEN_ASYNC, TOKEN_PRIVATE, TOKEN_IDENT if user type
+  if_statement = TOKEN_IF
+  for_statement = TOKEN_FOR
+  while_statement = TOKEN_WHILE
+  switch_statement = TOKEN_SWITCH
+  return_statement = TOKEN_RETURN
+  break_statement = TOKEN_BREAK
+  continue_statement = TOKEN_CONTINUE
+  compound_statement = TOKEN_LBRACE
+  expression_statement = TOKEN_IDENT TOKEN_LITERAL_NUMERIC TOKEN_LITERAL_FLOAT TOKEN_LITERAL_STRING TOKEN_LITERAL_CHARACTER TOKEN_LITERAL_HEX TOKEN_LITERAL_OCTAL TOKEN_LITERAL_BINARY TOKEN_TRUE TOKEN_FALSE TOKEN_NULL TOKEN_LPAREN TOKEN_LBRACKET TOKEN_LBRACE TOKEN_PLUS TOKEN_MINUS TOKEN_EXCLAM TOKEN_BIT_NOT TOKEN_ASTERISK TOKEN_AND TOKEN_PLUSPLUS TOKEN_MINUSMINUS
+  empty_statement = TOKEN_SEMICOLON
+  expression = TOKEN_IDENT TOKEN_LITERAL_NUMERIC TOKEN_LITERAL_FLOAT TOKEN_LITERAL_STRING TOKEN_LITERAL_CHARACTER TOKEN_LITERAL_HEX TOKEN_LITERAL_OCTAL TOKEN_LITERAL_BINARY TOKEN_TRUE TOKEN_FALSE TOKEN_NULL TOKEN_LPAREN TOKEN_LBRACKET TOKEN_LBRACE TOKEN_PLUS TOKEN_MINUS TOKEN_EXCLAM TOKEN_BIT_NOT TOKEN_ASTERISK TOKEN_AND TOKEN_PLUSPLUS TOKEN_MINUSMINUS
+  primary = TOKEN_IDENT, TOKEN_LITERAL_*, TOKEN_LPAREN, TOKEN_LBRACE, TOKEN_LBRACKET
+  prefix = +, -, !, &, *, ++, --
+  postfix = (, [, ., ->, ++, --
+  function_call = expression, followed by TOKEN_LPAREN
+  array_literal = TOKEN_LBRACKET
+  instance = TOKEN_LBRACE
+  memberaccess = TOKEN_PERIOD, TOKEN_RIGHT_ARROW
+  index_access = TOKEN_LBRACKET
+*)
+
+(*Follow Sets*)
+(*
+  NS = next statement (ie. what would be first set of statement)
+  program = TOKEN_EOF
+  type_creation = TOKEN_TYPE, TOKEN_ENUM, TOKEN_FUNCTION, TOKEN_TYPE_*, TOKEN_STATIC, TOKEN_CONSTANT, TOKEN_VOLATILE, TOKEN_THREAD_LOCAL, TOKEN_ASYNC, TOKEN_PRIVATE, TOKEN_IDENT if user type, TOKEN_EOF
+  enum_creation = TOKEN_TYPE, TOKEN_ENUM, TOKEN_FUNCTION, TOKEN_TYPE_*, TOKEN_STATIC, TOKEN_CONSTANT, TOKEN_VOLATILE, TOKEN_THREAD_LOCAL, TOKEN_ASYNC, TOKEN_PRIVATE, TOKEN_IDENT if user type, TOKEN_EOF
+  function_creation = TOKEN_TYPE, TOKEN_ENUM, TOKEN_FUNCTION, TOKEN_TYPE_*, TOKEN_STATIC, TOKEN_CONSTANT, TOKEN_VOLATILE, TOKEN_THREAD_LOCAL, TOKEN_ASYNC, TOKEN_PRIVATE, TOKEN_IDENT if user type, TOKEN_EOF
+  global_declaration = TOKEN_TYPE, TOKEN_ENUM, TOKEN_FUNCTION, TOKEN_TYPE_*, TOKEN_STATIC, TOKEN_CONSTANT, TOKEN_VOLATILE, TOKEN_THREAD_LOCAL, TOKEN_ASYNC, TOKEN_PRIVATE, TOKEN_IDENT if user type, TOKEN_EOF
+  compound_statement = TOKEN_ELSE, TOKEN_TYPE, TOKEN_ENUM, TOKEN_FUNCTION, TOKEN_TYPE_*, TOKEN_STATIC, TOKEN_CONSTANT, TOKEN_VOLATILE, TOKEN_THREAD_LOCAL, TOKEN_ASYNC, TOKEN_PRIVATE, TOKEN_IDENT if user type, TOKEN_EOF
+  declaration = TOKEN_SEMICOLON, TOKEN_RPAREN, TOKEN_RBRACE
+  expression_statement = TOKEN_SEMICOLON
+  if_statement = TOKEN_ELSE, NS, TOKEN_RBRACE, TOKEN_EOF
+  for_statement = NS, TOKEN_RBRACE, TOKEN_EOF
+  while_statement = NS, TOKEN_RBRACE, TOKEN_EOF
+  switch_statement = NS, TOKEN_RBRACE, TOKEN_EOF
+  return_statement = TOKEN_SEMICOLON
+  break_statement = TOKEN_SEMICOLON
+  continue_statement = TOKEN_SEMICOLON
+  expression = TOKEN_SEMICOLON, TOKEN_COMMA, TOKEN_RPAREN, TOKEN_RBRACKET, TOKEN_COLON, TOKEN_RBRACE
+
+  Nested (ie not elements but have a special context)
+  func_args = TOKEN_COMMA, TOKEN_RPAREN
+  array_elements = TOKEN_COMMA, TOKEN_RBRACKET
+  array_index = TOKEN_RBRACKET
+  if_cond = TOKEN_RPAREN
+  while_cond = TOKEN_RPAREN
+  for_condition = TOKEN_SEMICOLON
+  for_update = TOKEN_COMMA, TOKEN_RPAREN
+  instancefield = TOKEN_COMMA, TOKEN_RBRACE
+*)
